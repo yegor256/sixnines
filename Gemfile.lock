@@ -3,7 +3,7 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    always (0.2.0)
+    always (0.3.0)
       concurrent-ruby (~> 1.1)
     ansi (1.6.1)
       logger
