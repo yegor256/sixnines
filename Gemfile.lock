@@ -179,11 +179,11 @@ GEM
     regexp_parser (2.13.4)
     rerun (0.14.0)
       listen (~> 3.0)
-    rexml (3.4.5)
+    rexml (3.4.6)
     rmagick (7.3.1)
       observer (~> 0.1)
       pkg-config (~> 1.4)
-    rss (0.3.3)
+    rss (0.3.4)
       rexml
     rubocop (1.93.0)
       json (>= 2.3)
