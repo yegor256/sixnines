@@ -43,6 +43,6 @@ gem 'stripe', '~>21.0'
 gem 'tago', '~>0.0'
 gem 'timeout-extensions', '~>0.1'
 gem 'twitter', '~>8.0'
-gem 'webmock', '~>4.0', require: false
+gem 'webmock', '~>5.0', require: false
 gem 'webrick', '~>1.8'
 gem 'xml-sitemap', '~>1.3'
