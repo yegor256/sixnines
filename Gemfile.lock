@@ -238,7 +238,7 @@ GEM
       rack-protection (= 4.2.2)
       sinatra (= 4.2.2)
       tilt (~> 2.0)
-    stripe (21.1.0)
+    stripe (22.0.0)
       bigdecimal
       logger
     tago (0.7.0)
@@ -311,7 +311,7 @@ DEPENDENCIES
   simplecov-cobertura (~> 4.0)
   sinatra (~> 4.2)
   sinatra-contrib (~> 4.2)
-  stripe (~> 21.0)
+  stripe (~> 22.0)
   tago (~> 0.0)
   timeout-extensions (~> 0.1)
   twitter (~> 8.0)
