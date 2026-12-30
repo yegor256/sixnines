@@ -149,7 +149,14 @@
   </xsl:template>
   <xsl:template name="msec-to-y">
     <xsl:param name="msec"/>
-    <xsl:value-of select="($H - $TM - $BM) - (($msec - $miny) div $height * ($H - $TM - $BM)) + $TM"/>
+    <xsl:choose>
+      <xsl:when test="$height = 0">
+        <xsl:value-of select="($TM + $H - $BM) div 2"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="($H - $TM - $BM) - (($msec - $miny) div $height * ($H - $TM - $BM)) + $TM"/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   <xsl:template name="time-to-x">
     <xsl:param name="time"/>
