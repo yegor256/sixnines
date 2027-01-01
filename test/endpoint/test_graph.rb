@@ -82,5 +82,6 @@ class GraphTest < Minitest::Test
     end.new
     svg = EpGraph.new(endpoint).to_svg
     assert_includes(svg, '<svg', 'SVG element missing from output')
+    refute_includes(svg, 'average-line', "average group must be absent when no points are plotted: #{svg}")
   end
 end
