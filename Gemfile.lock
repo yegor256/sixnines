@@ -129,7 +129,7 @@ GEM
     nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
     observer (0.1.2)
-    openssl (4.0.2)
+    openssl (4.1.0)
     ostruct (0.6.3)
     parallel (2.3.1)
     parser (3.3.14.0)
