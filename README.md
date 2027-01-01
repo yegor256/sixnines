@@ -96,7 +96,7 @@ bundle exec rake --quiet
 ```
 
 The build has to be clean. If it's not,
-[submit an issue](https://github.com/zold-io/out/issues).
+[submit an issue](https://github.com/zold-io/wts.zold.io/issues).
 
 Then, make your changes, make sure the build is still clean,
 and [submit a pull request][guidelines].
