@@ -44,6 +44,33 @@ class GraphTest < Minitest::Test
     assert_equal(510, EpGraph.new(endpoint).avg)
   end
 
+  def test_renders_svg_when_response_times_are_equal
+    endpoint = Class.new do
+      def history
+        [
+          { time: Time.now - 3000, msec: 120, code: 200 },
+          { time: Time.now - 1000, msec: 120, code: 200 }
+        ]
+      end
+    end.new
+    svg = EpGraph.new(endpoint).to_svg
+    assert_equal(2, svg.scan('<circle').size, "Both dots expected in SVG: #{svg}")
+    assert_includes(svg, 'cy="50"', "Flat series must sit halfway down the plot: #{svg}")
+    refute_includes(svg, 'NaN', "No NaN coordinates allowed: #{svg}")
+  end
+
+  def test_renders_svg_when_single_ping_has_positive_duration
+    endpoint = Class.new do
+      def history
+        [{ time: Time.now - 2000, msec: 120, code: 200 }]
+      end
+    end.new
+    svg = EpGraph.new(endpoint).to_svg
+    assert_includes(svg, '<circle', 'dot missing from SVG output')
+    assert_includes(svg, 'cy="50"', "Single ping must sit halfway down the plot: #{svg}")
+    refute_includes(svg, 'NaN', "No NaN coordinates allowed: #{svg}")
+  end
+
   def test_renders_svg_when_all_points_filtered_as_outliers
     endpoint = Class.new do
       def history
@@ -55,5 +82,6 @@ class GraphTest < Minitest::Test
     end.new
     svg = EpGraph.new(endpoint).to_svg
     assert_includes(svg, '<svg', 'SVG element missing from output')
+    refute_includes(svg, 'average-line', "average group must be absent when no points are plotted: #{svg}")
   end
 end

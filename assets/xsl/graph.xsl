@@ -44,31 +44,33 @@
         <xsl:value-of select="$height"/>
       </xsl:comment>
       <rect width="{$W}" height="{$H}" stroke-width="0" fill="rgb(255,255,255)" stroke="rgb(20,20,20)"/>
-      <g id="average-line">
-        <line x1="{$LM}" x2="{$W - $RM}" stroke="rgb(74,141,152)" stroke-width="1">
-          <xsl:attribute name="y1">
-            <xsl:call-template name="msec-to-y">
-              <xsl:with-param name="msec" select="@avg"/>
-            </xsl:call-template>
-          </xsl:attribute>
-          <xsl:attribute name="y2">
-            <xsl:call-template name="msec-to-y">
-              <xsl:with-param name="msec" select="@avg"/>
-            </xsl:call-template>
-          </xsl:attribute>
-        </line>
-        <text x="{$LM}" font-family="monospace" font-size="12" fill="#4A8D98" dominant-baseline="hanging">
-          <xsl:attribute name="y">
-            <xsl:call-template name="msec-to-y">
-              <xsl:with-param name="msec" select="@avg"/>
-            </xsl:call-template>
-          </xsl:attribute>
-          <tspan>
-            <xsl:value-of select="@avg"/>
-            <xsl:text>ms</xsl:text>
-          </tspan>
-        </text>
-      </g>
+      <xsl:if test="p[@time &lt; $maxx and @time &gt; $minx]">
+        <g id="average-line">
+          <line x1="{$LM}" x2="{$W - $RM}" stroke="rgb(74,141,152)" stroke-width="1">
+            <xsl:attribute name="y1">
+              <xsl:call-template name="msec-to-y">
+                <xsl:with-param name="msec" select="@avg"/>
+              </xsl:call-template>
+            </xsl:attribute>
+            <xsl:attribute name="y2">
+              <xsl:call-template name="msec-to-y">
+                <xsl:with-param name="msec" select="@avg"/>
+              </xsl:call-template>
+            </xsl:attribute>
+          </line>
+          <text x="{$LM}" font-family="monospace" font-size="12" fill="#4A8D98" dominant-baseline="hanging">
+            <xsl:attribute name="y">
+              <xsl:call-template name="msec-to-y">
+                <xsl:with-param name="msec" select="@avg"/>
+              </xsl:call-template>
+            </xsl:attribute>
+            <tspan>
+              <xsl:value-of select="@avg"/>
+              <xsl:text>ms</xsl:text>
+            </tspan>
+          </text>
+        </g>
+      </xsl:if>
       <g id="min-line">
         <line x1="{$LM}" y1="{$H - $BM}" x2="{$W - $RM}" y2="{$H - $BM}" stroke="rgb(200,200,200)" stroke-width="1"/>
         <text x="{$W - $RM}" y="{$H - $BM + 2}" font-family="monospace" font-size="12" fill="#c8c8c8" text-anchor="end" dominant-baseline="hanging">
@@ -149,7 +151,14 @@
   </xsl:template>
   <xsl:template name="msec-to-y">
     <xsl:param name="msec"/>
-    <xsl:value-of select="($H - $TM - $BM) - (($msec - $miny) div $height * ($H - $TM - $BM)) + $TM"/>
+    <xsl:choose>
+      <xsl:when test="$height = 0">
+        <xsl:value-of select="($TM + $H - $BM) div 2"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="($H - $TM - $BM) - (($msec - $miny) div $height * ($H - $TM - $BM)) + $TM"/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   <xsl:template name="time-to-x">
     <xsl:param name="time"/>
